@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de resultados · Bari&amp;Nutrition</title>
+<style>
+:root{
+  --azul:#1d4ed8; --verde:#15803d; --ambar:#c2740a; --rosa:#be123c;
+  --texto:#111827; --suave:#5b6472; --linea:#e4e7ec; --fondo:#f5f7f9;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;background:var(--fondo);color:var(--texto);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px 56px}
+
+header{background:linear-gradient(135deg,var(--verde),var(--azul));color:#fff;padding:22px 14px}
+header .in{max-width:820px;margin:0 auto}
+header .marca{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.9;font-weight:600}
+header h1{margin:6px 0 0;font-size:20px;font-weight:800}
+
+/* ---------- Puerta de contraseña ---------- */
+#puerta{max-width:360px;margin:56px auto;background:#fff;border:1px solid var(--linea);
+  border-radius:14px;padding:24px 20px;text-align:center}
+#puerta h2{margin:0 0 6px;font-size:18px}
+#puerta p{margin:0 0 16px;color:var(--suave);font-size:14px}
+input[type=password]{
+  width:100%;padding:13px;border:1.5px solid var(--linea);border-radius:10px;
+  font-size:16px;font-family:inherit;text-align:center;
+}
+input[type=password]:focus{outline:2px solid var(--azul);outline-offset:1px}
+.btn{
+  border:0;border-radius:10px;padding:13px 18px;font-size:15px;font-weight:700;
+  font-family:inherit;cursor:pointer;background:var(--azul);color:#fff;
+}
+.btn:disabled{background:#9aa3ad;cursor:default}
+.btn.verde{background:var(--verde)}
+.btn.gris{background:#fff;color:var(--texto);border:1.5px solid var(--linea)}
+#puerta .btn{width:100%;margin-top:12px}
+#puertaMsg{margin-top:12px;color:#b91c1c;font-size:14px;min-height:20px}
+
+/* ---------- Panel ---------- */
+#panel{display:none}
+#panel.ver{display:block}
+
+.barra-top{
+  display:flex;gap:10px;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;margin-top:16px;
+}
+.barra-top .fecha{font-size:13px;color:var(--suave)}
+.barra-top .botones{display:flex;gap:8px;flex:1 1 auto;justify-content:flex-end}
+@media (max-width:520px){
+  .barra-top .fecha{flex:1 1 100%}
+  .barra-top .botones .btn{flex:1 1 0}
+}
+
+.total{
+  background:#fff;border:1px solid var(--linea);border-radius:14px;
+  padding:22px 18px;margin-top:14px;text-align:center;
+}
+.total .n{font-size:44px;font-weight:800;line-height:1;color:var(--azul)}
+.total .t{margin-top:6px;color:var(--suave);font-size:14px}
+
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px 16px;margin-top:14px}
+.card h2{margin:0 0 2px;font-size:16px;font-weight:700}
+.card .sub{margin:0 0 14px;color:var(--suave);font-size:13px}
+
+/* ---------- Gráfico de barras ---------- */
+.linea{margin-bottom:12px}
+.linea:last-child{margin-bottom:0}
+.linea .rot{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px}
+.linea .rot b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pista{background:#eef1f4;border-radius:6px;height:12px;overflow:hidden}
+.pista i{display:block;height:100%;border-radius:6px;background:var(--azul);transition:width .4s}
+.c-ambar .pista i{background:var(--ambar)}
+.c-rosa  .pista i{background:var(--rosa)}
+.c-verde .pista i{background:var(--verde)}
+.linea.apagada .rot{color:var(--suave)}
+.linea.apagada .pista i{background:#aab2bd}
+
+/* ---------- Comentarios ---------- */
+.coment{border-left:3px solid var(--verde);background:#fafbfc;border-radius:0 10px 10px 0;
+  padding:11px 13px;margin-bottom:10px}
+.coment .fecha{font-size:12px;color:var(--suave);margin-bottom:4px}
+.coment p{margin:0;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.vacio{color:var(--suave);font-size:14px;margin:0}
+</style>
+</head>
+<body>
+
+<header><div class="in">
+  <div class="marca">Bari&amp;Nutrition</div>
+  <h1>Panel de resultados de la encuesta</h1>
+</div></header>
+
+<div class="wrap">
+
+  <!-- =============== CONTRASEÑA =============== -->
+  <div id="puerta">
+    <h2>Acceso privado</h2>
+    <p>Ingresa la contraseña del panel.</p>
+    <input type="password" id="clave" placeholder="Contraseña" autocomplete="current-password">
+    <button class="btn" id="btnEntrar">Entrar</button>
+    <div id="puertaMsg"></div>
+  </div>
+
+  <!-- =============== PANEL =============== -->
+  <div id="panel">
+
+    <div class="barra-top">
+      <span class="fecha" id="actualizado"></span>
+      <div class="botones">
+        <button class="btn gris" onclick="cargar()">↻ Actualizar</button>
+        <button class="btn verde" onclick="exportarCSV()">⬇ Descargar Excel</button>
+      </div>
+    </div>
+
+    <div class="total">
+      <div class="n" id="total">0</div>
+      <div class="t">respuestas recibidas en total</div>
+    </div>
+
+    <div class="card">
+      <h2>1. Qué productos consumen</h2>
+      <p class="sub">Cuántos pacientes están tomando cada producto.</p>
+      <div id="g1"></div>
+    </div>
+
+    <div class="card c-ambar">
+      <h2>2. Percibidos como MUY DULCES</h2>
+      <p class="sub">Barras más largas = más pacientes lo sienten muy dulce.</p>
+      <div id="g2"></div>
+    </div>
+
+    <div class="card c-rosa">
+      <h2>3. Percibidos como AMARGOS o desagradables</h2>
+      <p class="sub">Estos son los que más urge reformular.</p>
+      <div id="g3"></div>
+    </div>
+
+    <div class="card c-verde">
+      <h2>4. Percibidos como AGRADABLES / en su punto</h2>
+      <p class="sub">Los sabores que ya funcionan. No tocarlos.</p>
+      <div id="g4"></div>
+    </div>
+
+    <div class="card">
+      <h2>5. ¿Han notado mejora?</h2>
+      <p class="sub">Distribución de las respuestas.</p>
+      <div id="g5"></div>
+    </div>
+
+    <div class="card c-rosa">
+      <h2>6. Molestias reportadas</h2>
+      <p class="sub">Marcaron todas las que sintieron.</p>
+      <div id="g6"></div>
+      <div id="otros"></div>
+    </div>
+
+    <div class="card">
+      <h2>7. Comentarios abiertos</h2>
+      <p class="sub" id="subComent"></p>
+      <div id="comentarios"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SUPA_URL = 'https://pcdjuajibqhhlqcllmgr.supabase.co';
+const SUPA_KEY = 'sb_publishable_YekCaTFfLVuMLL169Hl7uw_vySLd9XL';
+const supa = supabase.createClient(SUPA_URL, SUPA_KEY);
+
+const PRODUCTOS = [
+  'Proteína en Polvo','Proteína Líquida','Multivitamínico','Biotina',
+  'Hierro + Vitamina C','B12 + Ácido Fólico','Fibra Soluble'
+];
+const MEJORA    = ['Sí, bastante','Sí, un poco','No he notado cambios','No sabría decir'];
+const MOLESTIAS = ['No, ninguna','Náuseas','Hinchazón o pesadez','Dificultad para disolver o tragar','Otro'];
+
+let CLAVE = '';
+let FILAS = [];
+
+/* ---------------- Acceso ---------------- */
+document.getElementById('btnEntrar').addEventListener('click', entrar);
+document.getElementById('clave').addEventListener('keydown', e => { if (e.key === 'Enter') entrar(); });
+
+async function entrar() {
+  const btn = document.getElementById('btnEntrar');
+  const msg = document.getElementById('puertaMsg');
+  CLAVE = document.getElementById('clave').value.trim();
+  if (!CLAVE) return;
+  btn.disabled = true; msg.textContent = '';
+  const ok = await cargar(true);
+  btn.disabled = false;
+  if (!ok) { msg.textContent = 'Contraseña incorrecta.'; CLAVE = ''; return; }
+  try { sessionStorage.setItem('bn_panel_clave', CLAVE); } catch (_) {}
+  document.getElementById('puerta').style.display = 'none';
+  document.getElementById('panel').classList.add('ver');
+}
+
+/* ---------------- Traer los datos ---------------- */
+async function cargar(silencioso) {
+  const { data, error } = await supa.rpc('bn_encuesta_resultados', { clave: CLAVE });
+  if (error) {
+    if (!silencioso) alert('No se pudieron cargar los resultados. Vuelve a entrar.');
+    return false;
+  }
+  FILAS = data || [];
+  pintarTodo();
+  return true;
+}
+
+/* ---------------- Conteos ---------------- */
+// Cuenta cuántas veces aparece cada opción dentro de una columna de lista
+function contar(campo, opciones) {
+  return opciones.map(op => ({
+    etiqueta: op,
+    n: FILAS.filter(f => (f[campo] || []).includes(op)).length
+  }));
+}
+
+// Dibuja un grupo de barras. Las de "Ninguno / No ninguna" van al final, apagadas.
+function barras(idCaja, datos, extras) {
+  const caja = document.getElementById(idCaja);
+  const total = FILAS.length || 1;
+  const orden = [...datos].sort((a, b) => b.n - a.n);
+  const cola  = (extras || []).map(e => ({ ...e, apagada: true }));
+  const todas = [...orden, ...cola];
+
+  if (!FILAS.length) { caja.innerHTML = '<p class="vacio">Aún no hay respuestas.</p>'; return; }
+
+  caja.innerHTML = todas.map(d => {
+    const pct = Math.round(d.n / total * 100);
+    return `<div class="linea${d.apagada ? ' apagada' : ''}">
+        <div class="rot"><span>${escapar(d.etiqueta)}</span><b>${d.n} · ${pct}%</b></div>
+        <div class="pista"><i style="width:${d.n ? Math.max(pct, 2) : 0}%"></i></div>
+      </div>`;
+  }).join('');
+}
+
+function pintarTodo() {
+  document.getElementById('total').textContent = FILAS.length;
+  document.getElementById('actualizado').textContent =
+    'Actualizado ' + new Date().toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' });
+
+  barras('g1', contar('consume', PRODUCTOS));
+  barras('g2', contar('muy_dulces', PRODUCTOS), contar('muy_dulces', ['Ninguno me pareció muy dulce']));
+  barras('g3', contar('amargos',    PRODUCTOS), contar('amargos',    ['Ninguno me pareció amargo']));
+  barras('g4', contar('agradables', PRODUCTOS), contar('agradables', ['Ninguno me pareció agradable']));
+
+  // Pregunta 5: es de una sola respuesta
+  barras('g5', MEJORA.map(op => ({ etiqueta: op, n: FILAS.filter(f => f.mejora === op).length })));
+
+  // Pregunta 6
+  const sinNinguna = MOLESTIAS.filter(m => m !== 'No, ninguna');
+  barras('g6', contar('molestias', sinNinguna), contar('molestias', ['No, ninguna']));
+
+  // Detalle escrito de "Otro"
+  const otros = FILAS.filter(f => (f.molestia_otro || '').trim());
+  document.getElementById('otros').innerHTML = otros.length
+    ? '<p class="sub" style="margin:16px 0 8px"><b>Lo que escribieron en “Otro”:</b></p>' +
+      otros.map(f => `<div class="coment" style="border-left-color:var(--rosa)">
+          <div class="fecha">${fecha(f.creado_en)}</div><p>${escapar(f.molestia_otro)}</p></div>`).join('')
+    : '';
+
+  // Pregunta 7
+  const coments = FILAS.filter(f => (f.comentario || '').trim());
+  document.getElementById('subComent').textContent =
+    coments.length ? `${coments.length} de ${FILAS.length} dejaron comentario.` : '';
+  document.getElementById('comentarios').innerHTML = coments.length
+    ? coments.map(f => `<div class="coment">
+          <div class="fecha">${fecha(f.creado_en)}</div><p>${escapar(f.comentario)}</p></div>`).join('')
+    : '<p class="vacio">Todavía nadie dejó comentario.</p>';
+}
+
+const fecha = iso => new Date(iso).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' });
+const escapar = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+
+/* ---------------- Exportar a Excel ----------------
+   Se usa punto y coma como separador porque es lo que espera
+   el Excel en español; así se abre en columnas de un doble clic. */
+function exportarCSV() {
+  if (!FILAS.length) { alert('Aún no hay respuestas que exportar.'); return; }
+
+  const cabeceras = ['Fecha','Consume','Muy dulces','Amargos','Agradables',
+                     'Mejora','Molestias','Otra molestia','Comentario'];
+
+  const celda = v => {
+    const t = Array.isArray(v) ? v.join(' | ') : (v == null ? '' : String(v));
+    return '"' + t.replace(/"/g, '""') + '"';
+  };
+
+  const lineas = [cabeceras.map(celda).join(';')];
+  // Del más antiguo al más nuevo, que es como se lee una hoja de cálculo
+  [...FILAS].reverse().forEach(f => {
+    lineas.push([
+      fecha(f.creado_en), f.consume, f.muy_dulces, f.amargos, f.agradables,
+      f.mejora, f.molestias, f.molestia_otro, f.comentario
+    ].map(celda).join(';'));
+  });
+
+  // El BOM al inicio hace que Excel respete las tildes y la ñ
+  const blob = new Blob(['﻿' + lineas.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `encuesta-bn-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* Si ya entró en esta pestaña, no vuelve a pedir la contraseña */
+(async () => {
+  let guardada = '';
+  try { guardada = sessionStorage.getItem('bn_panel_clave') || ''; } catch (_) {}
+  if (!guardada) return;
+  CLAVE = guardada;
+  if (await cargar(true)) {
+    document.getElementById('puerta').style.display = 'none';
+    document.getElementById('panel').classList.add('ver');
+  } else { CLAVE = ''; }
+})();
+</script>
+</body>
+</html>

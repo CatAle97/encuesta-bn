@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Encuesta Bari&amp;Nutrition</title>
+<meta name="description" content="Cuéntanos tu experiencia con los suplementos Bari&amp;Nutrition. Toma menos de 2 minutos.">
+<meta property="og:title" content="Encuesta Bari&Nutrition">
+<meta property="og:description" content="Tu opinión nos ayuda a mejorar el sabor y la fórmula. Menos de 2 minutos.">
+<style>
+:root{
+  --azul:#1d4ed8; --azul-claro:#eff4ff; --azul-borde:#c7d7fe;
+  --verde:#15803d; --verde-claro:#effaf3; --verde-borde:#b7e4c7;
+  --texto:#111827; --suave:#5b6472; --linea:#e4e7ec; --fondo:#f5f7f9;
+  --radio:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0; background:var(--fondo); color:var(--texto);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.5;
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 48px}
+
+/* ---------- Cabecera ---------- */
+header{
+  background:linear-gradient(135deg,var(--verde),var(--azul));
+  color:#fff; padding:26px 14px 24px; text-align:center;
+}
+header .marca{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.9;font-weight:600}
+header h1{margin:8px 0 6px;font-size:22px;line-height:1.25;font-weight:800}
+header p{margin:0;font-size:14px;opacity:.92}
+
+/* ---------- Tarjetas de pregunta ---------- */
+.card{
+  background:#fff;border:1px solid var(--linea);border-radius:var(--radio);
+  padding:18px 16px;margin-top:14px;
+}
+.num{
+  display:inline-block;background:var(--azul);color:#fff;font-size:12px;font-weight:700;
+  width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;margin-right:8px;
+}
+.card h2{margin:0 0 4px;font-size:16.5px;font-weight:700;line-height:1.35}
+.ayuda{margin:0 0 12px;font-size:13.5px;color:var(--suave)}
+.obligatorio{color:#b91c1c;font-weight:700}
+
+/* ---------- Opciones ---------- */
+.op{
+  display:flex;align-items:center;gap:11px;
+  border:1.5px solid var(--linea);border-radius:11px;
+  padding:12px 13px;margin-bottom:8px;cursor:pointer;
+  background:#fff;transition:background .12s,border-color .12s;
+  min-height:48px;
+}
+.op:last-child{margin-bottom:0}
+.op input{width:20px;height:20px;flex:none;accent-color:var(--azul);margin:0}
+.op span{font-size:15px}
+.op.marcada{background:var(--azul-claro);border-color:var(--azul-borde)}
+.op.ninguno{border-style:dashed;color:var(--suave)}
+.op.ninguno.marcada{background:#f3f4f6;border-color:#cbd2da;color:var(--texto)}
+/* Pregunta 4 (lo agradable) en verde */
+.verde .op input{accent-color:var(--verde)}
+.verde .op.marcada{background:var(--verde-claro);border-color:var(--verde-borde)}
+.verde .num{background:var(--verde)}
+
+textarea{
+  width:100%;border:1.5px solid var(--linea);border-radius:11px;padding:12px;
+  font-family:inherit;font-size:16px;resize:vertical;min-height:92px;color:var(--texto);
+}
+textarea:focus,.op:focus-within{outline:2px solid var(--azul);outline-offset:1px}
+#otroWrap{margin-top:8px;display:none}
+#otroWrap.ver{display:block}
+#otroWrap textarea{min-height:60px}
+
+/* ---------- Enviar ---------- */
+.enviar{
+  width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;
+  background:var(--verde);color:#fff;font-size:17px;font-weight:700;
+  font-family:inherit;cursor:pointer;
+}
+.enviar:disabled{background:#9aa3ad;cursor:default}
+.error{
+  display:none;margin-top:12px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;
+  border-radius:11px;padding:12px;font-size:14px;
+}
+.error.ver{display:block}
+.pie{margin-top:16px;text-align:center;font-size:12.5px;color:var(--suave)}
+
+/* ---------- Gracias ---------- */
+#gracias{display:none;text-align:center;padding:56px 18px}
+#gracias.ver{display:block}
+#gracias .tic{
+  width:72px;height:72px;border-radius:50%;background:var(--verde-claro);
+  color:var(--verde);font-size:38px;line-height:72px;margin:0 auto 18px;
+}
+#gracias h2{margin:0 0 8px;font-size:21px}
+#gracias p{margin:0 auto;max-width:380px;color:var(--suave);font-size:15px}
+#gracias button{
+  margin-top:22px;background:none;border:0;color:var(--azul);
+  font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:8px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="marca">Bari&amp;Nutrition</div>
+  <h1>¿Cómo te está yendo con tus suplementos?</h1>
+  <p>7 preguntas · menos de 2 minutos · es anónima</p>
+</header>
+
+<div class="wrap">
+
+  <!-- =============== FORMULARIO =============== -->
+  <form id="form" novalidate>
+
+    <div class="card">
+      <h2><span class="num">1</span>¿Qué producto(s) estás consumiendo actualmente? <span class="obligatorio">*</span></h2>
+      <p class="ayuda">Marca todos los que estés tomando.</p>
+      <div id="q1"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>¿Cuáles te parecieron MUY DULCES?</h2>
+      <p class="ayuda">Si ninguno te resultó muy dulce, marca la última opción.</p>
+      <div id="q2"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span>¿Cuáles te parecieron con sabor AMARGO o desagradable?</h2>
+      <p class="ayuda">Puedes marcar más de uno.</p>
+      <div id="q3"></div>
+    </div>
+
+    <div class="card verde">
+      <h2><span class="num">4</span>¿Cuáles te parecieron AGRADABLES / en su punto?</h2>
+      <p class="ayuda">Los que sí te gustaron.</p>
+      <div id="q4"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5</span>¿Has notado alguna mejora desde que empezaste a tomarlos? <span class="obligatorio">*</span></h2>
+      <div id="q5"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6</span>¿Has tenido alguna molestia al tomarlos?</h2>
+      <p class="ayuda">Marca todas las que hayas sentido.</p>
+      <div id="q6"></div>
+      <div id="otroWrap">
+        <textarea id="otroTexto" maxlength="500" placeholder="Cuéntanos qué molestia sentiste"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">7</span>¿Algo más que quieras contarnos?</h2>
+      <p class="ayuda">Opcional. Sabores que te gustaría, dudas, sugerencias.</p>
+      <textarea id="comentario" maxlength="2000" placeholder="Escribe aquí (opcional)"></textarea>
+    </div>
+
+    <div class="error" id="error"></div>
+    <button type="submit" class="enviar" id="btn">Enviar mis respuestas</button>
+    <p class="pie">No pedimos tu nombre. Tus respuestas se usan solo para mejorar los productos.</p>
+  </form>
+
+  <!-- =============== PANTALLA DE GRACIAS =============== -->
+  <div id="gracias">
+    <div class="tic">✓</div>
+    <h2>¡Gracias por responder!</h2>
+    <p>Tu opinión nos ayuda a mejorar el sabor y la fórmula de los suplementos Bari&amp;Nutrition.</p>
+    <button type="button" onclick="responderDeNuevo()">Responder otra vez</button>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+/* =====================================================================
+   Conexión a la base de datos donde se guardan las respuestas.
+   Esta clave es pública a propósito: solo permite ENVIAR respuestas,
+   nunca leerlas. Para leerlas está el panel con contraseña.
+   ===================================================================== */
+const SUPA_URL = 'https://pcdjuajibqhhlqcllmgr.supabase.co';
+const SUPA_KEY = 'sb_publishable_YekCaTFfLVuMLL169Hl7uw_vySLd9XL';
+const supa = supabase.createClient(SUPA_URL, SUPA_KEY);
+
+/* Los 7 productos. Si mañana se agrega uno, se agrega SOLO aquí
+   y aparece en las 4 preguntas y en el panel automáticamente. */
+const PRODUCTOS = [
+  'Proteína en Polvo',
+  'Proteína Líquida',
+  'Multivitamínico',
+  'Biotina',
+  'Hierro + Vitamina C',
+  'B12 + Ácido Fólico',
+  'Fibra Soluble'
+];
+
+const MEJORA = ['Sí, bastante', 'Sí, un poco', 'No he notado cambios', 'No sabría decir'];
+
+const MOLESTIAS = [
+  'Náuseas',
+  'Hinchazón o pesadez',
+  'Dificultad para disolver o tragar',
+  'Otro'
+];
+
+/* --------- Dibuja una lista de opciones --------- */
+function pintar(idCaja, tipo, nombre, opciones, ninguno) {
+  const caja = document.getElementById(idCaja);
+  const filas = opciones.map(texto => fila(tipo, nombre, texto, false));
+  if (ninguno) filas.push(fila(tipo, nombre, ninguno, true));
+  caja.innerHTML = filas.join('');
+}
+
+function fila(tipo, nombre, texto, esNinguno) {
+  const val = texto.replace(/"/g, '&quot;');
+  return `<label class="op${esNinguno ? ' ninguno' : ''}">
+      <input type="${tipo}" name="${nombre}" value="${val}"${esNinguno ? ' data-ninguno="1"' : ''}>
+      <span>${texto}</span>
+    </label>`;
+}
+
+pintar('q1', 'checkbox', 'consume',    PRODUCTOS, null);
+pintar('q2', 'checkbox', 'dulces',     PRODUCTOS, 'Ninguno me pareció muy dulce');
+pintar('q3', 'checkbox', 'amargos',    PRODUCTOS, 'Ninguno me pareció amargo');
+pintar('q4', 'checkbox', 'agradables', PRODUCTOS, 'Ninguno me pareció agradable');
+pintar('q5', 'radio',    'mejora',     MEJORA,    null);
+pintar('q6', 'checkbox', 'molestias',  MOLESTIAS, 'No, ninguna');
+
+/* --------- Comportamiento de las opciones ---------
+   - Pinta la opción marcada.
+   - "Ninguno" y los productos se excluyen entre sí (no tiene sentido
+     decir "ninguno me pareció dulce" y a la vez marcar dos productos). */
+document.addEventListener('change', e => {
+  const input = e.target;
+  if (!input.name) return;
+
+  const grupo = [...document.querySelectorAll(`input[name="${input.name}"]`)];
+
+  if (input.type === 'radio') {
+    grupo.forEach(i => i.closest('.op').classList.toggle('marcada', i.checked));
+  } else {
+    if (input.checked && input.dataset.ninguno) {
+      grupo.forEach(i => { if (!i.dataset.ninguno) i.checked = false; });
+    } else if (input.checked) {
+      grupo.forEach(i => { if (i.dataset.ninguno) i.checked = false; });
+    }
+    grupo.forEach(i => i.closest('.op').classList.toggle('marcada', i.checked));
+  }
+
+  // El campo de texto de "Otro" aparece solo si se marcó "Otro"
+  if (input.name === 'molestias') {
+    const otro = grupo.find(i => i.value === 'Otro');
+    document.getElementById('otroWrap').classList.toggle('ver', !!(otro && otro.checked));
+  }
+});
+
+const marcados = nombre =>
+  [...document.querySelectorAll(`input[name="${nombre}"]:checked`)].map(i => i.value);
+
+/* --------- Envío --------- */
+let enviando = false;   // candado: evita que una respuesta se guarde dos veces
+
+document.getElementById('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (enviando) return;
+  const btn = document.getElementById('btn');
+  const err = document.getElementById('error');
+
+  const consume = marcados('consume');
+  const mejora  = marcados('mejora')[0] || '';
+
+  if (!consume.length) return avisar('Marca al menos un producto en la pregunta 1.', 'q1');
+  if (!mejora)         return avisar('Responde la pregunta 5 sobre las mejoras.', 'q5');
+
+  err.classList.remove('ver');
+  enviando = true;
+  btn.disabled = true;
+  btn.textContent = 'Enviando…';
+
+  const molestias = marcados('molestias');
+  const { error } = await supa.from('bn_encuesta').insert({
+    consume,
+    muy_dulces:  marcados('dulces'),
+    amargos:     marcados('amargos'),
+    agradables:  marcados('agradables'),
+    mejora,
+    molestias,
+    molestia_otro: molestias.includes('Otro')
+      ? document.getElementById('otroTexto').value.trim().slice(0, 500) : '',
+    comentario: document.getElementById('comentario').value.trim().slice(0, 2000)
+  });
+
+  if (error) {
+    enviando = false;
+    btn.disabled = false;
+    btn.textContent = 'Enviar mis respuestas';
+    return avisar('No pudimos enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo.');
+  }
+
+  try { localStorage.setItem('bn_encuesta_respondida', '1'); } catch (_) {}
+  mostrarGracias();
+});
+
+function avisar(mensaje, irA) {
+  const err = document.getElementById('error');
+  err.textContent = mensaje;
+  err.classList.add('ver');
+  if (irA) document.getElementById(irA).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  else err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function mostrarGracias() {
+  document.getElementById('form').style.display = 'none';
+  document.getElementById('gracias').classList.add('ver');
+  window.scrollTo(0, 0);
+}
+
+function responderDeNuevo() {
+  try { localStorage.removeItem('bn_encuesta_respondida'); } catch (_) {}
+  location.reload();
+}
+
+/* Si ya respondió antes desde este celular, se lo recordamos
+   (pero puede volver a responder si comparte el celular con alguien). */
+try {
+  if (localStorage.getItem('bn_encuesta_respondida')) mostrarGracias();
+} catch (_) {}
+</script>
+</body>
+</html>
